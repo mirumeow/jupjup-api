@@ -10,6 +10,7 @@ import org.example.jubjubapi.seat.exception.SeatNotFoundException;
 import org.example.jubjubapi.seat.repository.SeatRepository;
 import org.example.jubjubapi.ticket.dto.TicketCanceledWebhookRequest;
 import org.example.jubjubapi.ticket.dto.TicketResponse;
+import org.example.jubjubapi.ticket.dto.TicketResult;
 import org.example.jubjubapi.ticket.dto.TicketServerTicket;
 import org.example.jubjubapi.ticket.entity.Ticket;
 import org.example.jubjubapi.ticket.entity.TicketStatus;
@@ -45,21 +46,21 @@ public class TicketService {
     private final ApplicationEventPublisher eventPublisher;
 
     //티켓목록조회
-    public List<TicketResponse> getTickets(Long performanceId, TicketStatus status,
-                                           int page, int size) {
+    public List<TicketResult> getTickets(Long performanceId, TicketStatus status,
+                                         int page, int size) {
         if (performanceId != null) {
             requirePositiveId(performanceId);
         }
         return ticketRepository.search(performanceId, status, pageable(page, size))
-                .stream().map(TicketResponse::from).toList();
+                .stream().map(TicketResult::from).toList();
     }
 
     //티켓 상세 조회
-    public TicketResponse getTicket(Long ticketId) {
+    public TicketResult getTicket(Long ticketId) {
         requirePositiveId(ticketId);
         Ticket ticket = ticketRepository.findById(ticketId)
                 .orElseThrow(() -> new TicketException(TicketErrorCode.TICKET_NOT_FOUND));
-        return TicketResponse.from(ticket);
+        return TicketResult.from(ticket);
     }
 
 
