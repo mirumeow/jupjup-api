@@ -6,6 +6,7 @@ import org.example.jubjubapi.global.dto.ApiResponse;
 import org.example.jubjubapi.global.security.jwt.JwtUserPrincipal;
 import org.example.jubjubapi.performancewatch.dto.PerformanceWatchCreateRequest;
 import org.example.jubjubapi.performancewatch.dto.PerformanceWatchResponse;
+import org.example.jubjubapi.performancewatch.dto.PerformanceWatchResult;
 import org.example.jubjubapi.performancewatch.entity.PerformanceWatchStatus;
 import org.example.jubjubapi.performancewatch.service.PerformanceWatchService;
 import org.example.jubjubapi.ticket.exception.TicketErrorCode;
@@ -30,17 +31,18 @@ public class PerformanceWatchController {
             @AuthenticationPrincipal JwtUserPrincipal principal,
             @Valid @RequestBody PerformanceWatchCreateRequest request
     ) {
-        PerformanceWatchResponse response =
+        PerformanceWatchResult result =
                 performanceWatchService.createWatch(
                         requireUserId(principal),
                         request.getPerformanceId()
                 );
+        PerformanceWatchResponse response = PerformanceWatchResponse.from(result);
 
         return ResponseEntity
                 .created(
                         URI.create(
                                 "/api/performance-watches/"
-                                        + response.getId()
+                                        + result.getId()
                         )
                 )
                 .body(
@@ -61,14 +63,17 @@ public class PerformanceWatchController {
             @RequestParam(defaultValue = "20")
             int size
     ) {
-        return ApiResponse.success(
+        List<PerformanceWatchResponse> responses =
                 performanceWatchService.getMyWatches(
-                        requireUserId(principal),
-                        status,
-                        page,
-                        size
-                )
-        );
+                                requireUserId(principal),
+                                status,
+                                page,
+                                size
+                        ).stream()
+                        .map(PerformanceWatchResponse::from)
+                        .toList();
+
+        return ApiResponse.success(responses);
     }
 
     // 회차 알림 구독 해제
