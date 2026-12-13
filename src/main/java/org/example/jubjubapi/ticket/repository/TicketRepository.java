@@ -15,11 +15,6 @@ import java.util.Optional;
 public interface TicketRepository extends JpaRepository<Ticket, Long> {
     Optional<Ticket> findByExternalTicketId(Long externalTicketId);
 
-    /*이후 webhook,polling 용*/
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select t from Ticket t where t.externalTicketId = :externalTicketId")
-    Optional<Ticket> findByExternalTicketIdForUpdate(
-            @Param("externalTicketId") Long externalTicketId);
 
     @Query("""
             select t from Ticket t
