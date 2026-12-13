@@ -5,6 +5,7 @@ import org.example.jubjubapi.global.security.jwt.JwtAuthenticationToken;
 import org.example.jubjubapi.global.security.jwt.JwtProvider;
 import org.example.jubjubapi.global.security.jwt.JwtUserPrincipal;
 import org.example.jubjubapi.ticket.dto.TicketResponse;
+import org.example.jubjubapi.ticket.dto.TicketResult;
 import org.example.jubjubapi.ticket.entity.TicketStatus;
 import org.example.jubjubapi.ticket.service.TicketService;
 import org.example.jubjubapi.user.entity.Role;
@@ -51,7 +52,7 @@ class TicketControllerTest {
                 2026, 9, 15, 12, 0
         );
 
-        TicketResponse response = new TicketResponse(
+        TicketResult result = new TicketResult(
                 1L,
                 101L,
                 BigDecimal.valueOf(150000),
@@ -67,7 +68,7 @@ class TicketControllerTest {
                         0,
                         20
                 )
-        ).willReturn(List.of(response));
+        ).willReturn(List.of(result));
 
         mockMvc.perform(
                         org.springframework.restdocs.mockmvc
@@ -154,8 +155,8 @@ class TicketControllerTest {
         LocalDateTime now =
                 LocalDateTime.of(2026, 9, 15, 12, 0);
 
-        TicketResponse response =
-                new TicketResponse(
+        TicketResult result =
+                new TicketResult(
                         1L,
                         101L,
                         BigDecimal.valueOf(150000),
@@ -165,7 +166,7 @@ class TicketControllerTest {
                 );
 
         given(ticketService.getTicket(1L))
-                .willReturn(response);
+                .willReturn(result);
 
         mockMvc.perform(
                         org.springframework.restdocs.mockmvc

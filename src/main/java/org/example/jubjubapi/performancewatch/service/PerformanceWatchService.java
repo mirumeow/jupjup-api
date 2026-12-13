@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.jubjubapi.performance.entity.Performance;
 import org.example.jubjubapi.performance.repository.PerformanceRepository;
 import org.example.jubjubapi.performancewatch.dto.PerformanceWatchResponse;
+import org.example.jubjubapi.performancewatch.dto.PerformanceWatchResult;
 import org.example.jubjubapi.performancewatch.entity.PerformanceWatch;
 import org.example.jubjubapi.performancewatch.entity.PerformanceWatchStatus;
 import org.example.jubjubapi.performancewatch.repository.PerformanceWatchRepository;
@@ -31,7 +32,7 @@ public class PerformanceWatchService {
 
     // 회차 알림 구독 생성
     @Transactional
-    public PerformanceWatchResponse createWatch(
+    public PerformanceWatchResult createWatch(
             Long userId,
             Long performanceId
     ) {
@@ -70,7 +71,7 @@ public class PerformanceWatchService {
         }
 
         try {
-            return PerformanceWatchResponse.from(
+            return PerformanceWatchResult.from(
                     performanceWatchRepository.saveAndFlush(watch)
             );
 
@@ -82,7 +83,7 @@ public class PerformanceWatchService {
     }
 
     // 내 회차 구독 목록 조회
-    public List<PerformanceWatchResponse> getMyWatches(
+    public List<PerformanceWatchResult> getMyWatches(
             Long userId,
             PerformanceWatchStatus status,
             int page,
@@ -103,7 +104,7 @@ public class PerformanceWatchService {
                         pageable(page, size)
                 )
                 .stream()
-                .map(PerformanceWatchResponse::from)
+                .map(PerformanceWatchResult::from)
                 .toList();
     }
 

@@ -1,7 +1,6 @@
 package org.example.jubjubapi.ticket.dto;
 
 import lombok.Getter;
-import org.example.jubjubapi.ticket.entity.Ticket;
 import org.example.jubjubapi.ticket.entity.TicketStatus;
 
 import java.math.BigDecimal;
@@ -26,8 +25,8 @@ public class TicketResponse {
         this.updatedAt = updatedAt;
     }
 
-    public static TicketResponse from(Ticket ticket) {
-        return new TicketResponse(ticket.getId(), ticket.getExternalTicketId(), ticket.getPrice(),
-                ticket.getStatus(), ticket.getCreatedAt(), ticket.getUpdatedAt());
+    public static TicketResponse from(TicketResult result) {
+        return new TicketResponse(result.getId(), result.getExternalTicketId(), result.getPrice(),
+                result.getStatus(), result.getCreatedAt(), result.getUpdatedAt());
     }
 }
