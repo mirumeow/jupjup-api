@@ -1,4 +1,4 @@
-package org.example.jubjubapi.ticket.entity;
+package org.example.jubjubapi.ticket.infra;
 
 
 import jakarta.persistence.*;
@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.example.jubjubapi.global.entity.BaseEntity;
 import org.example.jubjubapi.seat.entity.Seat;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
 import org.example.jubjubapi.ticket.exception.TicketErrorCode;
 import org.example.jubjubapi.ticket.exception.TicketException;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -24,7 +25,7 @@ import java.util.Objects;
         uniqueConstraints = @UniqueConstraint(
                 name = "uk_ticket_external_id", columnNames = "external_ticket_id"),
         indexes = @Index(name = "idx_ticket_performance", columnList = "performance_id"))
-public class Ticket extends BaseEntity {
+public class TicketJpaEntity extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

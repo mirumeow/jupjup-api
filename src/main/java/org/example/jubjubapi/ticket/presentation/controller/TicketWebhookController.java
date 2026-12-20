@@ -1,9 +1,9 @@
-package org.example.jubjubapi.ticket.controller;
+package org.example.jubjubapi.ticket.presentation.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.example.jubjubapi.global.dto.ApiResponse;
-import org.example.jubjubapi.ticket.dto.TicketCanceledWebhookRequest;
-import org.example.jubjubapi.ticket.service.TicketService;
+import org.example.jubjubapi.ticket.presentation.dto.TicketCanceledWebhookRequest;
+import org.example.jubjubapi.ticket.application.service.TicketService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

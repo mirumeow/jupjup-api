@@ -1,7 +1,7 @@
 package org.example.jubjubapi.ticketserver.client.dto.response;
 
 import lombok.Getter;
-import org.example.jubjubapi.ticket.dto.TicketServerTicket;
+import org.example.jubjubapi.ticket.domain.dto.TicketServerTicket;
 
 import java.util.List;
 

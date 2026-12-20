@@ -6,14 +6,14 @@ import org.example.jubjubapi.performance.service.PerformanceService;
 import org.example.jubjubapi.performancewatch.service.PerformanceWatchService;
 import org.example.jubjubapi.seat.entity.Seat;
 import org.example.jubjubapi.seat.repository.SeatRepository;
-import org.example.jubjubapi.ticket.dto.TicketCanceledWebhookRequest;
-import org.example.jubjubapi.ticket.dto.TicketResponse;
-import org.example.jubjubapi.ticket.dto.TicketServerTicket;
-import org.example.jubjubapi.ticket.entity.Ticket;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
+import org.example.jubjubapi.ticket.application.service.TicketService;
+import org.example.jubjubapi.ticket.presentation.dto.TicketCanceledWebhookRequest;
+import org.example.jubjubapi.ticket.domain.dto.TicketServerTicket;
+import org.example.jubjubapi.ticket.domain.Ticket;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
 import org.example.jubjubapi.ticket.exception.TicketErrorCode;
 import org.example.jubjubapi.ticket.exception.TicketException;
-import org.example.jubjubapi.ticket.repository.TicketRepository;
+import org.example.jubjubapi.ticket.domain.TicketRepository;
 import org.example.jubjubapi.ticketserver.client.TicketServerClient;
 import org.example.jubjubapi.user.entity.User;
 import org.example.jubjubapi.user.repository.UserRepository;
@@ -107,7 +107,7 @@ class TicketServiceTest {
         when(tickets.findById(TICKET_ID))
                 .thenReturn(Optional.of(ticket));
 
-        TicketResponse response =
+        Ticket.TicketResult response =
                 service.getTicket(TICKET_ID);
 
         assertEquals(TICKET_ID, response.getId());
@@ -176,7 +176,7 @@ class TicketServiceTest {
                 any(Pageable.class)
         )).thenReturn(List.of(ticket));
 
-        List<TicketResponse> responses = service.getTickets(
+        List<Ticket.TicketResult> responses = service.getTickets(
                 PERFORMANCE_ID,
                 TicketStatus.AVAILABLE,
                 1,
@@ -185,7 +185,7 @@ class TicketServiceTest {
 
         assertEquals(1, responses.size());
 
-        TicketResponse response = responses.get(0);
+        Ticket.TicketResult response = responses.get(0);
 
         assertEquals(TICKET_ID, response.getId());
         assertEquals(100L, response.getExternalTicketId());

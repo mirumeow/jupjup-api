@@ -5,7 +5,7 @@ import org.example.jubjubapi.global.security.jwt.JwtProvider;
 import org.example.jubjubapi.performance.service.PerformanceService;
 import org.example.jubjubapi.program.service.ProgramService;
 import org.example.jubjubapi.reservation.service.ReservationService;
-import org.example.jubjubapi.ticket.service.TicketService;
+import org.example.jubjubapi.ticket.application.service.TicketService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.restdocs.test.autoconfigure.AutoConfigureRestDocs;

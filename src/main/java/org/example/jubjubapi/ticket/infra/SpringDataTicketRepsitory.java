@@ -1,8 +1,8 @@
-package org.example.jubjubapi.ticket.repository;
+package org.example.jubjubapi.ticket.infra;
 
 import jakarta.persistence.LockModeType;
-import org.example.jubjubapi.ticket.entity.Ticket;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
+import org.example.jubjubapi.ticket.domain.Ticket;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
@@ -12,14 +12,9 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 import java.util.Optional;
 
-public interface TicketRepository extends JpaRepository<Ticket, Long> {
+public interface SpringDataTicketRepsitory extends JpaRepository<Ticket,Long> {
     Optional<Ticket> findByExternalTicketId(Long externalTicketId);
 
-    /*이후 webhook,polling 용*/
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select t from Ticket t where t.externalTicketId = :externalTicketId")
-    Optional<Ticket> findByExternalTicketIdForUpdate(
-            @Param("externalTicketId") Long externalTicketId);
 
     @Query("""
             select t from Ticket t

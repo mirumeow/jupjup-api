@@ -11,7 +11,7 @@ import org.example.jubjubapi.reservation.dto.response.ReservationGetResponse;
 import org.example.jubjubapi.reservation.entity.ReservationStatus;
 import org.example.jubjubapi.reservation.service.ReservationService;
 import org.example.jubjubapi.reservation.service.ReservationTransactionService;
-import org.example.jubjubapi.ticket.dto.TicketInfo;
+import org.example.jubjubapi.ticket.domain.dto.TicketInfo;
 import org.example.jubjubapi.user.entity.Role;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

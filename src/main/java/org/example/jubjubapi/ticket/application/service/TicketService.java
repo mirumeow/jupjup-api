@@ -1,4 +1,4 @@
-package org.example.jubjubapi.ticket.service;
+package org.example.jubjubapi.ticket.application.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -8,14 +8,13 @@ import org.example.jubjubapi.performancewatch.service.PerformanceWatchService;
 import org.example.jubjubapi.seat.entity.Seat;
 import org.example.jubjubapi.seat.exception.SeatNotFoundException;
 import org.example.jubjubapi.seat.repository.SeatRepository;
-import org.example.jubjubapi.ticket.dto.TicketCanceledWebhookRequest;
-import org.example.jubjubapi.ticket.dto.TicketResponse;
-import org.example.jubjubapi.ticket.dto.TicketServerTicket;
-import org.example.jubjubapi.ticket.entity.Ticket;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
+import org.example.jubjubapi.ticket.presentation.dto.TicketCanceledWebhookRequest;
+import org.example.jubjubapi.ticket.domain.dto.TicketServerTicket;
+import org.example.jubjubapi.ticket.domain.Ticket;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
 import org.example.jubjubapi.ticket.exception.TicketErrorCode;
 import org.example.jubjubapi.ticket.exception.TicketException;
-import org.example.jubjubapi.ticket.repository.TicketRepository;
+import org.example.jubjubapi.ticket.domain.TicketRepository;
 import org.example.jubjubapi.ticketserver.client.TicketServerClient;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -45,21 +44,21 @@ public class TicketService {
     private final ApplicationEventPublisher eventPublisher;
 
     //티켓목록조회
-    public List<TicketResponse> getTickets(Long performanceId, TicketStatus status,
-                                           int page, int size) {
+    public List<Ticket.TicketResult> getTickets(Long performanceId, TicketStatus status,
+                                                int page, int size) {
         if (performanceId != null) {
             requirePositiveId(performanceId);
         }
         return ticketRepository.search(performanceId, status, pageable(page, size))
-                .stream().map(TicketResponse::from).toList();
+                .stream().map(Ticket.TicketResult::from).toList();
     }
 
     //티켓 상세 조회
-    public TicketResponse getTicket(Long ticketId) {
+    public Ticket.TicketResult getTicket(Long ticketId) {
         requirePositiveId(ticketId);
         Ticket ticket = ticketRepository.findById(ticketId)
                 .orElseThrow(() -> new TicketException(TicketErrorCode.TICKET_NOT_FOUND));
-        return TicketResponse.from(ticket);
+        return Ticket.TicketResult.from(ticket);
     }
 
 

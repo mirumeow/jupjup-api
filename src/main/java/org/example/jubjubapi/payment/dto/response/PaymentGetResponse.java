@@ -5,7 +5,7 @@ import lombok.Getter;
 import org.example.jubjubapi.payment.entity.Payment;
 import org.example.jubjubapi.payment.entity.PaymentMethod;
 import org.example.jubjubapi.payment.entity.PaymentStatus;
-import org.example.jubjubapi.ticket.dto.TicketInfo;
+import org.example.jubjubapi.ticket.domain.dto.TicketInfo;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

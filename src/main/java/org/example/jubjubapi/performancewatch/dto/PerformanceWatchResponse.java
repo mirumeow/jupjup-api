@@ -25,9 +25,9 @@ public class PerformanceWatchResponse {
         this.updatedAt = updatedAt;
     }
 
-    public static PerformanceWatchResponse from(PerformanceWatch watch) {
-        return new PerformanceWatchResponse(watch.getId(), watch.getPerformance().getId(),
-                watch.getStatus(),
-                watch.getCreatedAt(), watch.getUpdatedAt());
+    public static PerformanceWatchResponse from(PerformanceWatchResult result) {
+        return new PerformanceWatchResponse(result.getId(), result.getPerformanceId(),
+                result.getStatus(),
+                result.getCreatedAt(), result.getUpdatedAt());
     }
 }

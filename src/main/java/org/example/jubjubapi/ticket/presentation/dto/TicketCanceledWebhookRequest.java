@@ -1,4 +1,4 @@
-package org.example.jubjubapi.ticket.dto;
+package org.example.jubjubapi.ticket.presentation.dto;
 
 import lombok.Getter;
 

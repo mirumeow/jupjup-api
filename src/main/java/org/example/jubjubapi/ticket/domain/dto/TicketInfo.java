@@ -1,8 +1,8 @@
-package org.example.jubjubapi.ticket.dto;
+package org.example.jubjubapi.ticket.domain.dto;
 
 import lombok.Builder;
 import lombok.Getter;
-import org.example.jubjubapi.ticket.entity.Ticket;
+import org.example.jubjubapi.ticket.domain.Ticket;
 
 import java.math.BigDecimal;
 

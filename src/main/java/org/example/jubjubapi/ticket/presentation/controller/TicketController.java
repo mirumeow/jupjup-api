@@ -1,15 +1,17 @@
-package org.example.jubjubapi.ticket.controller;
+package org.example.jubjubapi.ticket.presentation.controller;
 
 
 
 import lombok.RequiredArgsConstructor;
 import org.example.jubjubapi.global.dto.ApiResponse;
 import org.example.jubjubapi.global.security.jwt.JwtUserPrincipal;
-import org.example.jubjubapi.ticket.dto.TicketResponse;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
+import org.example.jubjubapi.ticket.domain.Ticket;
+import org.example.jubjubapi.ticket.presentation.dto.TicketResponse;
+import org.example.jubjubapi.ticket.domain.dto.TicketResult;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
 import org.example.jubjubapi.ticket.exception.TicketErrorCode;
 import org.example.jubjubapi.ticket.exception.TicketException;
-import org.example.jubjubapi.ticket.service.TicketService;
+import org.example.jubjubapi.ticket.application.service.TicketService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -35,7 +37,13 @@ public class TicketController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         requireUserId(principal);
-        return ApiResponse.success(ticketService.getTickets(performanceId, status, page, size));
+
+        List<TicketResponse> responses = ticketService.getTickets(performanceId, status, page, size)
+                .stream()
+                .map(TicketResponse::from)
+                .toList();
+
+        return ApiResponse.success(responses);
     }
     //티켓단건조회
     @GetMapping("/tickets/{ticketId}")
@@ -43,8 +51,8 @@ public class TicketController {
             @AuthenticationPrincipal JwtUserPrincipal principal,
             @PathVariable Long ticketId) {
         requireUserId(principal);
-        // ApiResponse가 data배열로 반환하도록 설계됨. 단건이지만 List.of() 사용.
-        return ApiResponse.success(List.of(ticketService.getTicket(ticketId)));
+        Ticket.TicketResult result = ticketService.getTicket(ticketId);
+        return ApiResponse.success(List.of(TicketResponse.from(result)));
     }
     //티켓자체삭제(관리자용)
     @PreAuthorize("hasRole('ADMIN')")
