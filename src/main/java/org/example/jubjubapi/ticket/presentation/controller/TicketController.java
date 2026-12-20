@@ -7,6 +7,7 @@ import org.example.jubjubapi.global.dto.ApiResponse;
 import org.example.jubjubapi.global.security.jwt.JwtUserPrincipal;
 import org.example.jubjubapi.ticket.domain.Ticket;
 import org.example.jubjubapi.ticket.presentation.dto.TicketResponse;
+import org.example.jubjubapi.ticket.domain.dto.TicketResult;
 import org.example.jubjubapi.ticket.domain.TicketStatus;
 import org.example.jubjubapi.ticket.exception.TicketErrorCode;
 import org.example.jubjubapi.ticket.exception.TicketException;

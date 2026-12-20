@@ -1,7 +1,7 @@
 package org.example.jubjubapi.ticket.domain;
 
 
-import jakarta.persistence.*;
+
 import lombok.Builder;
 import lombok.Getter;
 import org.example.jubjubapi.global.entity.BaseEntity;
@@ -10,7 +10,6 @@ import org.example.jubjubapi.ticket.exception.TicketErrorCode;
 import org.example.jubjubapi.ticket.exception.TicketException;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.Objects;
 
 
