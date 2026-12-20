@@ -1,51 +1,27 @@
-package org.example.jubjubapi.ticket.entity;
+package org.example.jubjubapi.ticket.domain;
 
 
 import jakarta.persistence.*;
-import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import org.example.jubjubapi.global.entity.BaseEntity;
 import org.example.jubjubapi.seat.entity.Seat;
 import org.example.jubjubapi.ticket.exception.TicketErrorCode;
 import org.example.jubjubapi.ticket.exception.TicketException;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.Objects;
 
 
-@Entity
 @Getter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Table(name = "tickets",
-        uniqueConstraints = @UniqueConstraint(
-                name = "uk_ticket_external_id", columnNames = "external_ticket_id"),
-        indexes = @Index(name = "idx_ticket_performance", columnList = "performance_id"))
 public class Ticket extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "seat_id")
     private Seat seat;
-
-    @Column(name = "external_ticket_id", nullable = false, updatable = false)
     private Long externalTicketId;//원본 티켓 서버의 ID.
-
-    @Column(name = "performance_id", nullable = false, updatable = false)
     private Long performanceId;
-
-
-    @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.VARCHAR)
-    @Column(name = "status", nullable = false, length = 20)
     private TicketStatus status;
-
-    @Column(name = "price", nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
     @Builder
@@ -71,5 +47,6 @@ public class Ticket extends BaseEntity {
         this.status = Objects.requireNonNull(status, "티켓 상태는 필수입니다.");
     }
 
+    }
 
-}
+

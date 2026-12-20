@@ -2,9 +2,9 @@ package org.example.jubjubapi.reservation.service;
 
 import org.example.jubjubapi.reservation.dto.request.ReservationCreateRequest;
 import org.example.jubjubapi.reservation.repository.ReservationRepository;
-import org.example.jubjubapi.ticket.entity.Ticket;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
-import org.example.jubjubapi.ticket.repository.TicketRepository;
+import org.example.jubjubapi.ticket.domain.Ticket;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
+import org.example.jubjubapi.ticket.domain.TicketRepository;
 import org.example.jubjubapi.ticketserver.client.TicketServerClient;
 import org.example.jubjubapi.ticketserver.entity.TicketServerAccount;
 import org.example.jubjubapi.ticketserver.repository.TicketServerAccountRepository;

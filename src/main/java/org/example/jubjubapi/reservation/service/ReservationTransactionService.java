@@ -12,11 +12,11 @@ import org.example.jubjubapi.reservation.exception.ReservationAccessDeniedExcept
 import org.example.jubjubapi.reservation.exception.ReservationAlreadyPaidException;
 import org.example.jubjubapi.reservation.exception.ReservationNotFoundException;
 import org.example.jubjubapi.reservation.repository.ReservationRepository;
-import org.example.jubjubapi.ticket.entity.Ticket;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
+import org.example.jubjubapi.ticket.domain.Ticket;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
 import org.example.jubjubapi.ticket.exception.TicketErrorCode;
 import org.example.jubjubapi.ticket.exception.TicketException;
-import org.example.jubjubapi.ticket.repository.TicketRepository;
+import org.example.jubjubapi.ticket.domain.TicketRepository;
 import org.example.jubjubapi.ticketserver.client.TicketServerClient;
 import org.example.jubjubapi.ticketserver.entity.TicketServerAccount;
 import org.example.jubjubapi.ticketserver.exception.TicketServerAccountNotLinkedException;

@@ -1,8 +1,6 @@
-package org.example.jubjubapi.ticket.repository;
+package org.example.jubjubapi.ticket.domain;
 
 import jakarta.persistence.LockModeType;
-import org.example.jubjubapi.ticket.entity.Ticket;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;

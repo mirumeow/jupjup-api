@@ -4,10 +4,10 @@ import org.example.jubjubapi.global.security.config.SecurityConfig;
 import org.example.jubjubapi.global.security.jwt.JwtAuthenticationToken;
 import org.example.jubjubapi.global.security.jwt.JwtProvider;
 import org.example.jubjubapi.global.security.jwt.JwtUserPrincipal;
-import org.example.jubjubapi.ticket.dto.TicketResponse;
-import org.example.jubjubapi.ticket.dto.TicketResult;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
-import org.example.jubjubapi.ticket.service.TicketService;
+import org.example.jubjubapi.ticket.domain.Ticket;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
+import org.example.jubjubapi.ticket.presentation.controller.TicketController;
+import org.example.jubjubapi.ticket.application.service.TicketService;
 import org.example.jubjubapi.user.entity.Role;
 import org.junit.jupiter.api.Test;
 
@@ -52,7 +52,7 @@ class TicketControllerTest {
                 2026, 9, 15, 12, 0
         );
 
-        TicketResult result = new TicketResult(
+        Ticket.TicketResult result = new Ticket.TicketResult(
                 1L,
                 101L,
                 BigDecimal.valueOf(150000),
@@ -155,8 +155,8 @@ class TicketControllerTest {
         LocalDateTime now =
                 LocalDateTime.of(2026, 9, 15, 12, 0);
 
-        TicketResult result =
-                new TicketResult(
+        Ticket.TicketResult result =
+                new Ticket.TicketResult(
                         1L,
                         101L,
                         BigDecimal.valueOf(150000),

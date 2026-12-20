@@ -5,7 +5,7 @@ import org.example.jubjubapi.payment.entity.PaymentMethod;
 import org.example.jubjubapi.performance.dto.TicketServerPerformance;
 import org.example.jubjubapi.program.dto.TicketServerProgram;
 import org.example.jubjubapi.seat.dto.TicketServerSeat;
-import org.example.jubjubapi.ticket.dto.TicketServerTicket;
+import org.example.jubjubapi.ticket.domain.dto.TicketServerTicket;
 import org.example.jubjubapi.ticket.exception.TicketErrorCode;
 import org.example.jubjubapi.ticket.exception.TicketException;
 import org.example.jubjubapi.ticketserver.client.dto.request.TicketServerConfirmRequest;

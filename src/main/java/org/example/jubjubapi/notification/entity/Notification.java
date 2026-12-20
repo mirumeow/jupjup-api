@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 import org.example.jubjubapi.global.entity.BaseEntity;
 import org.example.jubjubapi.performance.entity.Performance;
 import org.example.jubjubapi.seat.entity.Seat;
-import org.example.jubjubapi.ticket.entity.Ticket;
+import org.example.jubjubapi.ticket.domain.Ticket;
 import org.example.jubjubapi.user.entity.User;
 
 import java.time.LocalDateTime;

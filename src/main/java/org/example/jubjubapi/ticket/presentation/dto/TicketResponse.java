@@ -1,7 +1,8 @@
-package org.example.jubjubapi.ticket.dto;
+package org.example.jubjubapi.ticket.presentation.dto;
 
 import lombok.Getter;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
+import org.example.jubjubapi.ticket.domain.Ticket;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -25,7 +26,7 @@ public class TicketResponse {
         this.updatedAt = updatedAt;
     }
 
-    public static TicketResponse from(TicketResult result) {
+    public static TicketResponse from(Ticket.TicketResult result) {
         return new TicketResponse(result.getId(), result.getExternalTicketId(), result.getPrice(),
                 result.getStatus(), result.getCreatedAt(), result.getUpdatedAt());
     }

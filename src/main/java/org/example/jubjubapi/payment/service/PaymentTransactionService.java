@@ -14,7 +14,7 @@ import org.example.jubjubapi.reservation.exception.InvalidPageRequestException;
 import org.example.jubjubapi.reservation.exception.ReservationAccessDeniedException;
 import org.example.jubjubapi.reservation.exception.ReservationNotFoundException;
 import org.example.jubjubapi.reservation.repository.ReservationRepository;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
 import org.example.jubjubapi.ticketserver.client.TicketServerClient;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

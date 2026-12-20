@@ -2,8 +2,9 @@ package org.example.jubjubapi.ticket.controller;
 
 import org.example.jubjubapi.global.security.config.SecurityConfig;
 import org.example.jubjubapi.global.security.jwt.JwtProvider;
-import org.example.jubjubapi.ticket.dto.TicketCanceledWebhookRequest;
-import org.example.jubjubapi.ticket.service.TicketService;
+import org.example.jubjubapi.ticket.presentation.dto.TicketCanceledWebhookRequest;
+import org.example.jubjubapi.ticket.presentation.controller.TicketWebhookController;
+import org.example.jubjubapi.ticket.application.service.TicketService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.restdocs.test.autoconfigure.AutoConfigureRestDocs;

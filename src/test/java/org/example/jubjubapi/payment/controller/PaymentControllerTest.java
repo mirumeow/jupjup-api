@@ -12,7 +12,7 @@ import org.example.jubjubapi.payment.entity.PaymentMethod;
 import org.example.jubjubapi.payment.entity.PaymentStatus;
 import org.example.jubjubapi.payment.service.PaymentService;
 import org.example.jubjubapi.payment.service.PaymentTransactionService;
-import org.example.jubjubapi.ticket.dto.TicketInfo;
+import org.example.jubjubapi.ticket.domain.dto.TicketInfo;
 import org.example.jubjubapi.user.entity.Role;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

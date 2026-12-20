@@ -1,7 +1,7 @@
-package org.example.jubjubapi.ticket.dto;
+package org.example.jubjubapi.ticket.domain.dto;
 
 import lombok.Getter;
-import org.example.jubjubapi.ticket.entity.TicketStatus;
+import org.example.jubjubapi.ticket.domain.TicketStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

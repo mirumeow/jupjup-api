@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.jubjubapi.performance.service.PerformanceService;
 import org.example.jubjubapi.program.service.ProgramService;
 import org.example.jubjubapi.reservation.service.ReservationService;
-import org.example.jubjubapi.ticket.service.TicketService;
+import org.example.jubjubapi.ticket.application.service.TicketService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
